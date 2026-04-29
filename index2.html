@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahma GO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Rahma GO</h1>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <img src="logo.jpeg" class="logo-img">
+        <img src="selamat-datang.jpeg" class="banner-img">
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="produk">
+
+        <div class="card">
+            <img src="produk1.jpeg">
+            <h3>[LUCKY DRAW] ARIRANG Set</h3>
+            <p>$50.94</p>
+            <button onclick="addToCart('ARIRANG Set', 50.94)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+        <div class="card">
+            <img src="produk2.jpeg">
+            <h3>STUDIO CHOOM GREENGREEN</h3>
+            <p>$42.28</p>
+            <button onclick="addToCart('GREENGREEN', 42.28)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+        <div class="card">
+            <img src="produk3.jpeg">
+            <h3>MAMIHLAPINATAPAI</h3>
+            <p>$30.12</p>
+            <button onclick="addToCart('MAMIHLAPINATAPAI', 30.12)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+        <div class="card">
+            <img src="produk4.jpeg">
+            <h3>Permission To Dance</h3>
+            <p>$17.81</p>
+            <button onclick="addToCart('Permission To Dance', 17.81)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+        <div class="card">
+            <img src="produk5.jpeg">
+            <h3>TXT Pajamas</h3>
+            <p>$99.45</p>
+            <button onclick="addToCart('TXT Pajamas', 99.45)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+        <div class="card">
+            <img src="produk6.jpeg">
+            <h3>PUREFLOW Album</h3>
+            <p>$16.02</p>
+            <button onclick="addToCart('PUREFLOW', 16.02)">Tambah</button>
+            <button class="buy">Beli</button>
+        </div>
+
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="tentang">
+        <h2>Tentang Kami</h2>
+        <p>Rahma GO adalah platform khusus untuk para K-popers yang ingin membeli merchandise atau album K-pop resmi
+            dengan cara lebih hemat.
+
+            - Mengurangi biaya pengiriman internasional yang mahal
+            - Mendapatkan bonus freebies eksklusif
+            - Berbelanja bersama komunitas K-popers
+
+            Kami berkomitmen untuk melayani dengan sepenuh hati agar pengalaman belanja K-pop kamu semakin menyenangkan.
+        </p>
+    </section>
+
+    <!-- KONTAK -->
+    <footer id="kontak">
+        <p>+62 896 7655 0152</p>
+        <p>2026 RAHMA GO</p>
+    </footer>
+
+    <!-- CART -->
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <div class="cart-box" id="cart-box">
+        <h3>Keranjang</h3>
+        <ul id="cart-items"></ul>
+        <p>Total: $<span id="total">0</span></p>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+
+    <!-- JS -->
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+        }
+
+        function updateCart() {
+            let items = document.getElementById("cart-items");
+            let total = 0;
+            items.innerHTML = "";
+
+            cart.forEach(item => {
+                let li = document.createElement("li");
+                li.innerText = item.name + " - $" + item.price;
+                items.appendChild(li);
+                total += item.price;
+            });
+
+            document.getElementById("total").innerText = total.toFixed(2);
+            document.getElementById("cart-count").innerText = cart.length;
+        }
+
+        function toggleCart() {
+            let box = document.getElementById("cart-box");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        }
+
+        function checkout() {
+            let message = "Halo saya ingin beli:%0A";
+            cart.forEach(item => {
+                message += "- " + item.name + "%0A";
+            });
+            window.open("https://wa.me/6289676550152?text=" + message);
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+body {
+    font-family: Arial;
+    background: pink;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background: hotpink;
+    color: white;
+    padding: 10px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+/* BANNER */
+.banner {
+    text-align: center;
+}
+
+.logo-img {
+    width: 200px;
+}
+
+.banner-img {
+    width: 80%;
+}
+
+/* PRODUK */
+.produk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px pink;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* BUTTON */
+button {
+    background: hotpink;
+    color: white;
+    border: none;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: deeppink;
+}
+
+/* CART */
+.cart-icon {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: hotpink;
+    padding: 10px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+.cart-box {
+    display: none;
+    position: fixed;
+    right: 20px;
+    top: 70px;
+    background: white;
+    padding: 10px;
+    width: 250px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: hotpink;
+    color: white;
+    padding: 10px;
+}
